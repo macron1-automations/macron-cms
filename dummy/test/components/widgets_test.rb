@@ -107,7 +107,7 @@ class WidgetsTest < ViewComponent::TestCase
     assert_selector "iframe[sandbox='allow-scripts allow-same-origin allow-popups']"
     assert_selector "iframe[allowfullscreen]"
     assert_selector "iframe[allow='fullscreen']"
-    assert_includes rendered.to_html, "<h1>Interactive chart</h1>"
+    assert_includes rendered.css("iframe").first["srcdoc"], "<h1>Interactive chart</h1>"
   end
 
   test "embed component does not render when no upload exists" do
